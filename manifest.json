@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "時給から月給・手取り計算",
+  "version": "1.0.0",
+  "description": "Webページ内で選択した時給（全角・半角対応）から月の総支給額と手取り額をリアルタイム計算するChrome拡張機能です。",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "scripting",
+    "contextMenus"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "時給から月給・手取りを計算",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  }
+}

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>時給から月給・手取り計算</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- 固定サマリーヘッダー -->
+    <header class="summary-header">
+      <div class="summary-top">
+        <div class="summary-label">手取り見込み（月額）</div>
+        <button id="btn-fetch-selection" class="btn-chip" type="button" title="開いているページの選択テキストから時給を再取得">
+          選択テキストから取得
+        </button>
+      </div>
+      <div id="net-pay" class="net-pay-amount">0円</div>
+      <div class="summary-sub">
+        <div class="summary-sub-item">
+          <span class="sub-label">総支給額</span>
+          <strong id="gross-pay" class="sub-value">0円</strong>
+        </div>
+        <div class="summary-divider"></div>
+        <div class="summary-sub-item">
+          <span class="sub-label">控除合計</span>
+          <strong id="deduction-total" class="sub-value deduction">-0円</strong>
+        </div>
+        <div class="summary-divider"></div>
+        <div class="summary-sub-item">
+          <span class="sub-label">月間労働時間</span>
+          <strong id="total-hours" class="sub-value">0時間</strong>
+        </div>
+      </div>
+      <div id="selection-banner" class="selection-banner hidden" role="status" aria-live="polite"></div>
+    </header>
+
+    <main class="content">
+      <!-- 基本条件 -->
+      <section class="card">
+        <h2 class="card-title">基本条件</h2>
+
+        <div class="field-row">
+          <label for="hourly-wage" class="field-label">時給（全角・半角対応）</label>
+          <div class="input-with-unit">
+            <input
+              id="hourly-wage"
+              type="text"
+              inputmode="decimal"
+              placeholder="例: 1,200 / １２００"
+              autocomplete="off"
+            />
+            <span class="unit">円</span>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field-row">
+            <label for="daily-work-time" class="field-label">1日の労働時間</label>
+            <input id="daily-work-time" type="time" value="08:00" />
+          </div>
+          <div class="field-row">
+            <label for="working-days" class="field-label">月の勤務日数</label>
+            <div class="input-with-unit">
+              <input id="working-days" type="number" min="0" max="31" step="0.5" value="20" />
+              <span class="unit">日</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field-row">
+            <label for="overtime-time" class="field-label">残業時間（月）</label>
+            <input id="overtime-time" type="time" value="00:00" />
+          </div>
+          <div class="field-row">
+            <label for="overtime-rate" class="field-label">残業割増率</label>
+            <div class="input-with-unit">
+              <input id="overtime-rate" type="number" min="1" max="3" step="0.05" value="1.25" />
+              <span class="unit">倍</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="breakdown-line">
+          <span>基本給: <strong id="base-pay">0円</strong></span>
+          <span>残業代: <strong id="overtime-pay">0円</strong></span>
+        </div>
+      </section>
+
+      <!-- 手当 -->
+      <section class="card">
+        <div class="card-header">
+          <h2 class="card-title">手当（支給）</h2>
+          <span class="card-subtotal">小計: <strong id="allowance-total">0円</strong></span>
+        </div>
+
+        <div class="grid-2">
+          <div class="field-row">
+            <label for="commuting-allowance" class="field-label">通勤手当（月額）</label>
+            <div class="input-with-unit">
+              <input id="commuting-allowance" type="number" min="0" step="100" value="0" />
+              <span class="unit">円</span>
+            </div>
+          </div>
+          <div class="field-row">
+            <label for="other-allowance" class="field-label">その他手当（月額）</label>
+            <div class="input-with-unit">
+              <input id="other-allowance" type="number" min="0" step="100" value="0" />
+              <span class="unit">円</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 控除（引かれる金額） -->
+      <section class="card">
+        <div class="card-header">
+          <h2 class="card-title">控除（引かれる金額）</h2>
+          <button id="btn-reset-deductions" class="btn-link" type="button">初期値に戻す</button>
+        </div>
+        <p class="card-note">
+          各項目は「%（総支給額比）」または「円（固定額）」で自由に編集でき、自動保存されます。
+        </p>
+
+        <div id="deduction-list" class="deduction-list"></div>
+
+        <button id="btn-add-deduction" class="btn-secondary" type="button">
+          ＋ 控除項目を追加
+        </button>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span id="save-status" class="save-status">設定は自動保存されます</span>
+    </footer>
+  </div>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>
